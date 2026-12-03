@@ -38,7 +38,12 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
   if (!artist) notFound();
 
   const name = baseName(artist.name);
-  const artistReleases = visibleReleases().filter((r) => r.artist.toLowerCase().includes(name));
+  const artistReleases = visibleReleases().filter((r) =>
+    [r.artist, r.credits, ...(r.tracks?.map((t) => t.artists) ?? [])]
+      .join(' ')
+      .toLowerCase()
+      .includes(name)
+  );
   const artistVisuals = visuals.filter((v) => v.credit.toLowerCase().includes(name));
 
   const jsonLd = {

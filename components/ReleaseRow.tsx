@@ -26,7 +26,14 @@ export default function ReleaseRow({ release }: { release: Release }) {
 
       <div className="min-w-0">
         <p className="text-xs tracking-wide2 text-smoke">
-          {typeLabels[release.type]} · {release.year}
+          {typeLabels[release.type]} ·{' '}
+          {release.publishAt
+            ? new Date(release.publishAt).toLocaleDateString('en-GB', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+              })
+            : release.year}
         </p>
         <Link href={`/music/${release.slug}`}>
           <h3 className="mt-1 truncate font-display text-2xl font-semibold tracking-tightest transition-colors hover:text-bone/70 md:text-3xl">
