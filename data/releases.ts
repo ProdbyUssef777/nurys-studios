@@ -44,6 +44,19 @@ export interface Release {
 export const releases: Release[] = [
   // Newest first.
   {
+    slug: 'swag-up',
+    title: 'SWAG UP',
+    artist: 'Ussef777 ft. SHXTGUN.WAV, Ahmedythegr8, Mahdy Madness',
+    year: 2026,
+    type: 'single',
+    credits: 'Produced by Ussef777, SHXTGUN.WAV',
+    cover: '/img/releases/swag-up.jpg',
+    publishAt: '2026-11-27T00:00:00+01:00',
+    links: {
+      spotify: 'https://open.spotify.com/album/16Tx6HDh38HPMcofDmjknZ',
+    },
+  },
+  {
     slug: 'faux-depart',
     title: 'Faux Départ',
     artist: '24SNAKE ft. Ussef777',
