@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { releases, isReleased } from '@/data/releases';
+import { releases, isReleased, visibleReleases } from '@/data/releases';
 import { site } from '@/data/site';
 import StreamingLinks from '@/components/StreamingLinks';
 import SpotifyPreview from '@/components/SpotifyPreview';
@@ -30,6 +30,10 @@ export default function ReleasePage({ params }: { params: { slug: string } }) {
   if (!release) notFound();
 
   const live = isReleased(release);
+  const all = visibleReleases();
+  const idx = all.findIndex((r) => r.slug === release.slug);
+  const newer = idx > 0 ? all[idx - 1] : undefined;
+  const older = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : undefined;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -127,6 +131,28 @@ export default function ReleasePage({ params }: { params: { slug: string } }) {
             </div>
           </Reveal>
         </div>
+
+        <nav
+          aria-label="More releases"
+          className="mt-20 grid grid-cols-2 gap-6 border-t border-line pt-8 text-sm"
+        >
+          {older ? (
+            <Link href={`/music/${older.slug}`} className="group">
+              <span className="block text-xs text-smoke">Previous release</span>
+              <span className="mt-1 block text-bone/80 group-hover:text-bone">{older.title}</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {newer ? (
+            <Link href={`/music/${newer.slug}`} className="group text-right">
+              <span className="block text-xs text-smoke">Next release</span>
+              <span className="mt-1 block text-bone/80 group-hover:text-bone">{newer.title}</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
       </div>
     </div>
   );

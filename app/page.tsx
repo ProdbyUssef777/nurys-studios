@@ -5,6 +5,9 @@ import { artists } from '@/data/artists';
 import { visibleReleases } from '@/data/releases';
 import { visuals } from '@/data/visuals';
 import Reveal from '@/components/Reveal';
+import KineticText from '@/components/KineticText';
+import Magnetic from '@/components/Magnetic';
+import CountUp from '@/components/CountUp';
 import RosterMarquee from '@/components/RosterMarquee';
 import ReleaseRow from '@/components/ReleaseRow';
 import VisualCard from '@/components/VisualCard';
@@ -37,9 +40,9 @@ export default function HomePage() {
           <p className="text-xs tracking-wide2 text-smoke">{site.legalLine}</p>
 
           <h1 className="mt-6 font-display text-display-xl font-bold tracking-tightest">
-            {site.tagline.map((line) => (
+            {site.tagline.map((line, i) => (
               <span key={line} className="block">
-                {line}
+                <KineticText text={line} baseDelay={i * 220} />
               </span>
             ))}
           </h1>
@@ -47,18 +50,18 @@ export default function HomePage() {
           <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <p className="text-sm text-bone/80 md:text-base">{site.direction}</p>
             <div className="flex flex-wrap gap-4">
-              <Link
+              <Magnetic><Link
                 href="/about"
                 className="border border-bone px-6 py-3 text-xs tracking-wide2 transition-colors duration-300 ease-editorial hover:bg-bone hover:text-ink"
               >
                 EXPLORE NURYS
-              </Link>
-              <Link
+              </Link></Magnetic>
+              <Magnetic><Link
                 href="/music"
                 className="bg-bone px-6 py-3 text-xs tracking-wide2 text-ink transition-colors duration-300 ease-editorial hover:bg-transparent hover:text-bone hover:border hover:border-bone"
               >
                 LISTEN NOW
-              </Link>
+              </Link></Magnetic>
             </div>
           </div>
         </div>
@@ -93,6 +96,23 @@ export default function HomePage() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      {/* ── STATS ────────────────────────────────────────── */}
+      <section className="border-b border-line px-6 py-12 md:px-10 md:py-16">
+        <dl className="mx-auto grid max-w-edge grid-cols-2 gap-8">
+          {[
+            { n: artists.length, l: 'Creatives in the collective' },
+            { n: visibleReleases().length, l: 'Releases so far' },
+          ].map((x) => (
+            <div key={x.l}>
+              <dd className="font-display text-5xl font-bold tracking-tightest md:text-6xl">
+                <CountUp value={x.n} />
+              </dd>
+              <dt className="mt-2 text-xs text-smoke">{x.l}</dt>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* ── INTRO ────────────────────────────────────────── */}
