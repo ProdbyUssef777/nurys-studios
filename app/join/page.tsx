@@ -1,5 +1,8 @@
+export const dynamic = 'force-dynamic';
 import type { Metadata } from 'next';
 import SignalForm from '@/components/SignalForm';
+import DemoInboxForm from '@/components/DemoInboxForm';
+import { config } from '@/lib/nurys-cms';
 import Reveal from '@/components/Reveal';
 
 export const metadata: Metadata = {
@@ -31,6 +34,7 @@ export default function JoinPage() {
             </ul>
           </Reveal>
           <Reveal>
+            {config() && process.env.NURYS_ENABLE_DEMO_INBOX === 'true' && <div className="mb-12 border-b border-line pb-12"><DemoInboxForm /><h2 className="mt-10 text-sm text-smoke">Or send by email:</h2></div>}
             <SignalForm />
           </Reveal>
         </div>

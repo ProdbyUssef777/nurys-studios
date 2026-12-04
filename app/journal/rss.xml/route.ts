@@ -1,4 +1,5 @@
-import { journalEntries } from '@/data/journal';
+export const dynamic = 'force-dynamic';
+import { getContent } from '@/lib/nurys-cms';
 import { site } from '@/data/site';
 
 function escapeXml(str: string) {
@@ -11,7 +12,7 @@ function escapeXml(str: string) {
 }
 
 export async function GET() {
-  const items = journalEntries
+  const items = (await getContent('journal'))
     .map((entry) => {
       const url = `${site.url}/journal/${entry.slug}`;
       const summary = entry.excerpt.split('\n\n')[0];

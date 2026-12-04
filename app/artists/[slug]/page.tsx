@@ -1,16 +1,16 @@
+import { getContent } from '@/lib/nurys-cms';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { artists } from '@/data/artists';
 import { visibleReleases } from '@/data/releases';
-import { visuals } from '@/data/visuals';
 import { site } from '@/data/site';
 import Reveal from '@/components/Reveal';
 import ReleaseRow from '@/components/ReleaseRow';
 import VisualCard from '@/components/VisualCard';
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 export function generateStaticParams() {
   return artists.map((a) => ({ slug: a.slug }));
@@ -22,8 +22,9 @@ function baseName(name: string) {
   return name.replace(/\(.*?\)/g, '').trim().toLowerCase();
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const artist = artists.find((a) => a.slug === params.slug);
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
+  const artist = (await getContent('artists')).find((a) => a.slug === params.slug);
   if (!artist) return {};
   return {
     title: artist.name,
@@ -33,25 +34,26 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function ArtistPage({ params }: { params: { slug: string } }) {
-  const artist = artists.find((a) => a.slug === params.slug);
+export default async function ArtistPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
+  const artist = (await getContent('artists')).find((a) => a.slug === params.slug);
   if (!artist) notFound();
 
   const name = baseName(artist.name);
-  const artistReleases = visibleReleases().filter((r) =>
+  const artistReleases = visibleReleases(await getContent('releases')).filter((r) =>
     [r.artist, r.credits, ...(r.tracks?.map((t) => t.artists) ?? [])]
       .join(' ')
       .toLowerCase()
       .includes(name)
   );
-  const artistVisuals = visuals.filter((v) => v.credit.toLowerCase().includes(name));
+  const artistVisuals = (await getContent('visuals')).filter((v) => v.credit.toLowerCase().includes(name));
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: artist.name,
     description: artist.bio,
-    image: `${site.url}${artist.image}`,
+    image: new URL(artist.image, site.url).toString(),
     url: `${site.url}/artists/${artist.slug}`,
     memberOf: { '@type': 'Organization', name: site.name, url: site.url },
     ...(artist.social?.instagram && {
@@ -63,7 +65,7 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
     <div className="px-6 py-32 md:px-10 md:py-40">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <div className="mx-auto max-w-edge">
         <Reveal>

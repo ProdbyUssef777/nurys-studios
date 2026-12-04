@@ -1,3 +1,4 @@
+import { getContent } from '@/lib/nurys-cms';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -8,14 +9,15 @@ import StreamingLinks from '@/components/StreamingLinks';
 import SpotifyPreview from '@/components/SpotifyPreview';
 import Reveal from '@/components/Reveal';
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 export function generateStaticParams() {
   return releases.filter((r) => !r.draft).map((r) => ({ slug: r.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const release = releases.find((r) => r.slug === params.slug && !r.draft);
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
+  const release = (await getContent('releases')).find((r) => r.slug === params.slug && !r.draft);
   if (!release) return {};
   return {
     title: release.title,
@@ -25,12 +27,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function ReleasePage({ params }: { params: { slug: string } }) {
-  const release = releases.find((r) => r.slug === params.slug && !r.draft);
+export default async function ReleasePage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
+  const release = (await getContent('releases')).find((r) => r.slug === params.slug && !r.draft);
   if (!release) notFound();
 
   const live = isReleased(release);
-  const all = visibleReleases();
+  const all = visibleReleases(await getContent('releases'));
   const idx = all.findIndex((r) => r.slug === release.slug);
   const newer = idx > 0 ? all[idx - 1] : undefined;
   const older = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : undefined;
@@ -42,7 +45,7 @@ export default function ReleasePage({ params }: { params: { slug: string } }) {
     byArtist: { '@type': 'MusicGroup', name: release.artist },
     datePublished: release.publishAt ?? `${release.year}`,
     url: `${site.url}/music/${release.slug}`,
-    image: `${site.url}${release.cover}`,
+    image: new URL(release.cover, site.url).toString(),
     ...(release.links.spotify && {
       sameAs: [release.links.spotify, release.links.appleMusic, release.links.deezer].filter(
         Boolean
@@ -54,7 +57,7 @@ export default function ReleasePage({ params }: { params: { slug: string } }) {
     <div className="px-6 py-32 md:px-10 md:py-40">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <div className="mx-auto max-w-edge">
         <Reveal>

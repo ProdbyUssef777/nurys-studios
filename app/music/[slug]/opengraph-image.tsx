@@ -1,14 +1,15 @@
+import { getContent } from '@/lib/nurys-cms';
 import { ImageResponse } from 'next/og';
-import { releases } from '@/data/releases';
 import { site } from '@/data/site';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 export const alt = 'NURYS STUDIOS release';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default function Image({ params }: { params: { slug: string } }) {
-  const release = releases.find((item) => item.slug === params.slug);
+export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const release = (await getContent('releases')).find((item) => item.slug === slug && !item.draft);
   const cover = release
     ? new URL(release.cover, site.url).toString()
     : new URL('/img/hero-bg.svg', site.url).toString();

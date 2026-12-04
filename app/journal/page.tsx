@@ -1,7 +1,9 @@
+export const dynamic = 'force-dynamic';
+import { getContent } from '@/lib/nurys-cms';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { journalEntries, journalCategoryLabels } from '@/data/journal';
+import { journalCategoryLabels } from '@/data/journal';
 import Reveal from '@/components/Reveal';
 
 export const metadata: Metadata = {
@@ -11,7 +13,8 @@ export const metadata: Metadata = {
   twitter: { images: ['/img/journal/low-key-announcement.jpg'] },
 };
 
-export default function JournalPage() {
+export default async function JournalPage() {
+  const journalEntries = await getContent('journal');
   return (
     <div className="px-6 py-32 md:px-10 md:py-40">
       <div className="mx-auto max-w-edge">

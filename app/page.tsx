@@ -1,9 +1,8 @@
+import { getContent } from '@/lib/nurys-cms';
 import Link from 'next/link';
 import Image from 'next/image';
 import { site } from '@/data/site';
-import { artists } from '@/data/artists';
 import { visibleReleases } from '@/data/releases';
-import { visuals } from '@/data/visuals';
 import Reveal from '@/components/Reveal';
 import KineticText from '@/components/KineticText';
 import Magnetic from '@/components/Magnetic';
@@ -14,10 +13,11 @@ import VisualCard from '@/components/VisualCard';
 
 // Re-check every 5 minutes so a scheduled release (see `publishAt` in
 // data/releases.ts) appears here on its own, without a redeploy.
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
-export default function HomePage() {
-  const latestReleases = visibleReleases().slice(0, 3);
+export default async function HomePage() {
+  const [artists, allReleases, visuals] = await Promise.all([getContent('artists'),getContent('releases'),getContent('visuals')]);
+  const latestReleases = visibleReleases(allReleases).slice(0, 3);
   const featuredVisuals = visuals.slice(0, 4);
 
   return (
@@ -103,7 +103,7 @@ export default function HomePage() {
         <dl className="mx-auto grid max-w-edge grid-cols-2 gap-8">
           {[
             { n: artists.length, l: 'Creatives in the collective' },
-            { n: visibleReleases().length, l: 'Releases so far' },
+            { n: visibleReleases(allReleases).length, l: 'Releases so far' },
           ].map((x) => (
             <div key={x.l}>
               <dd className="font-display text-5xl font-bold tracking-tightest md:text-6xl">

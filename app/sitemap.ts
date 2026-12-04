@@ -1,10 +1,10 @@
+export const dynamic = 'force-dynamic';
+import { getContent } from '@/lib/nurys-cms';
 import type { MetadataRoute } from 'next';
 import { site } from '@/data/site';
-import { artists } from '@/data/artists';
-import { releases } from '@/data/releases';
-import { journalEntries } from '@/data/journal';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [artists,releases,journalEntries] = await Promise.all([getContent('artists'),getContent('releases'),getContent('journal')]);
   const routes = [
     '',
     '/artists',
@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/journal',
     '/press',
     '/privacy',
+    '/store',
   ];
 
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({

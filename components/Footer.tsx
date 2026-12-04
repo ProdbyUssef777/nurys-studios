@@ -63,6 +63,7 @@ export default function Footer() {
         <div className="mt-16 flex flex-col gap-4 border-t border-line pt-8 text-xs text-smoke md:flex-row md:items-center md:justify-between">
           <p>{site.copyright}</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/store" className="transition-colors hover:text-bone">Store</Link>
             <Link href="/press" className="transition-colors hover:text-bone">
               Press
             </Link>

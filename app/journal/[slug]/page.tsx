@@ -1,3 +1,4 @@
+import { getContent } from '@/lib/nurys-cms';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,14 +7,15 @@ import { journalEntries, journalCategoryLabels } from '@/data/journal';
 import { site } from '@/data/site';
 import Reveal from '@/components/Reveal';
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 export function generateStaticParams() {
   return journalEntries.map((e) => ({ slug: e.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const entry = journalEntries.find((e) => e.slug === params.slug);
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
+  const entry = (await getContent('journal')).find((e) => e.slug === params.slug);
   if (!entry) return {};
   return {
     title: entry.title,
@@ -23,8 +25,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function JournalEntryPage({ params }: { params: { slug: string } }) {
-  const entry = journalEntries.find((e) => e.slug === params.slug);
+export default async function JournalEntryPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
+  const entry = (await getContent('journal')).find((e) => e.slug === params.slug);
   if (!entry) notFound();
 
   const jsonLd = {
@@ -32,7 +35,7 @@ export default function JournalEntryPage({ params }: { params: { slug: string } 
     '@type': 'NewsArticle',
     headline: entry.title,
     datePublished: entry.date,
-    image: `${site.url}${entry.image}`,
+    image: new URL(entry.image, site.url).toString(),
     url: `${site.url}/journal/${entry.slug}`,
     publisher: { '@type': 'Organization', name: site.name, url: site.url },
     articleBody: entry.excerpt,
@@ -42,7 +45,7 @@ export default function JournalEntryPage({ params }: { params: { slug: string } 
     <div className="px-6 py-32 md:px-10 md:py-40">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <div className="mx-auto max-w-2xl">
         <Reveal>

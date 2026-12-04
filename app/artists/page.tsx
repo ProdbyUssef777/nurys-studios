@@ -1,7 +1,9 @@
+export const dynamic = 'force-dynamic';
+import { getContent } from '@/lib/nurys-cms';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { artists, categoryLabels, type ArtistCategory } from '@/data/artists';
+import { categoryLabels, type ArtistCategory } from '@/data/artists';
 import Reveal from '@/components/Reveal';
 
 export const metadata: Metadata = {
@@ -13,7 +15,8 @@ export const metadata: Metadata = {
 
 const order: ArtistCategory[] = ['artist', 'producer', 'engineer', 'creative'];
 
-export default function ArtistsPage() {
+export default async function ArtistsPage() {
+  const artists = await getContent('artists');
   return (
     <div className="px-6 py-32 md:px-10 md:py-40">
       <div className="mx-auto max-w-edge">

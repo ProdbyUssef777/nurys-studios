@@ -1,5 +1,6 @@
+export const dynamic = 'force-dynamic';
+import { getContent } from '@/lib/nurys-cms';
 import type { Metadata } from 'next';
-import { visuals } from '@/data/visuals';
 import VisualGallery from '@/components/VisualGallery';
 import Reveal from '@/components/Reveal';
 
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
   twitter: { images: ['/img/visuals/anys-visual-02.jpg'] },
 };
 
-export default function VisualsPage() {
+export default async function VisualsPage() {
+  const visuals = await getContent('visuals');
   return (
     <div className="px-6 py-32 md:px-10 md:py-40">
       <div className="mx-auto max-w-edge">

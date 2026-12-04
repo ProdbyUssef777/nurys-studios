@@ -1,0 +1,6 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import {getContent} from '@/lib/nurys-cms';
+export const metadata={title:'NURYS Store'};
+export const dynamic='force-dynamic';
+export default async function Store(){const items=await getContent('merch');return <section className="mx-auto max-w-edge px-6 py-24 md:px-10 md:py-32"><h1 className="font-display text-display-md font-bold">NURYS / STORE</h1>{!items.length&&<p className="mt-6 text-bone/70">No merchandise listed at the moment.</p>}<div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{items.map(item=><article key={item.slug} className="min-w-0 border border-line p-4"><div className="relative aspect-square"><Image src={item.image} alt={item.title} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-contain"/></div><h2 className="mt-4 font-display text-xl font-bold">{item.title}</h2><p className="mt-2 text-sm text-smoke">{item.price}</p><p className="mt-2 whitespace-pre-line text-sm">{item.description}</p>{item.orderUrl?<a href={item.orderUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block underline">Order ↗</a>:<Link href="/contact" className="mt-4 inline-block underline">Contact NURYS</Link>}</article>)}</div><Link href="/contact" className="mt-8 inline-block underline">Contact NURYS</Link></section>}

@@ -1,3 +1,4 @@
+import { getContent } from '@/lib/nurys-cms';
 import type { Metadata } from 'next';
 import { visibleReleases } from '@/data/releases';
 import MusicLibrary from '@/components/MusicLibrary';
@@ -5,7 +6,7 @@ import Reveal from '@/components/Reveal';
 
 // Re-check every 5 minutes so scheduled releases (see `publishAt` in
 // data/releases.ts) go live on their own, without a redeploy.
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Music',
@@ -14,8 +15,8 @@ export const metadata: Metadata = {
   twitter: { images: ['/img/releases/2gb.jpg'] },
 };
 
-export default function MusicPage() {
-  const releases = visibleReleases();
+export default async function MusicPage() {
+  const releases = visibleReleases(await getContent('releases'));
 
   return (
     <div className="px-6 py-32 md:px-10 md:py-40">

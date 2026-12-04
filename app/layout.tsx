@@ -1,3 +1,4 @@
+import Script from 'next/script';
 import '@fontsource/syne/latin-500.css';
 import '@fontsource/syne/latin-600.css';
 import '@fontsource/syne/latin-700.css';
@@ -54,7 +55,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <Script
+  id="nurys-theme-init"
+  strategy="beforeInteractive"
+  dangerouslySetInnerHTML={{ __html: themeInitScript }}
+/>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

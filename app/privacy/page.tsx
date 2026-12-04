@@ -25,8 +25,7 @@ export default function PrivacyPage() {
               <p className="mt-3">
                 When you use the contact form or newsletter signup on this site, your email
                 app opens with a pre-filled message addressed to us — we only receive what you
-                choose to send. We don&rsquo;t run our own server or database that stores this
-                information.
+                choose to send. Direct demo submissions (when enabled) are stored with Supabase so NURYS can review your music. The separate email option still works through your email app. Contact us to request access or deletion of your submission.
               </p>
             </div>
 
