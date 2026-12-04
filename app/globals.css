@@ -284,3 +284,7 @@ body {
  .nurys-v3 .nurys-dialog {margin:auto;max-height:85dvh;}
 }
 @media print{.nurys-mobile-dock{display:none!important;}}
+
+/* V3 content universe: small, click-to-load controls; no animation loops. */
+.nurys-tv-play{display:grid;place-items:center;width:56px;height:56px;border:1px solid #ffffffaa;background:#090909d9;color:#fff;font-size:21px;border-radius:50%;}
+.nurys-public button:hover .nurys-tv-play,.nurys-public a:hover .nurys-tv-play{background:var(--signal);color:var(--signal-ink);border-color:var(--signal);}

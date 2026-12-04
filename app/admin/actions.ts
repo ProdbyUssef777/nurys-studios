@@ -24,7 +24,7 @@ export async function save(f:FormData){const token=await requiredAdmin();let err
  const year=Number(val(f,'year'));if(!Number.isInteger(year)||year<1900||year>2200)throw Error('Invalid year');
  const tracks=val(f,'tracks')?val(f,'tracks').split('\n').filter(Boolean).map(line=>{const [title,...artist]=line.split('|');if(!title.trim()||!artist.join('|').trim())throw Error('Track format: Title | Artists');return {title:title.trim(),artists:artist.join('|').trim()};}):undefined;
  const links=Object.fromEntries(['spotify','appleMusic','youtube','deezer','iheart'].map(k=>[k,webUrl(val(f,k))]).filter(([,v])=>v));
- data={slug,title:text(f,'title',200),artist:text(f,'artist',400),year,type:choice(f,'type',['single','ep','album','production']),credits:text(f,'credits'),cover:image(val(f,'cover')),tracks,links,publishAt:date(val(f,'publishAt')),draft:false};
+ data={slug,title:text(f,'title',200),artist:text(f,'artist',400),year,type:choice(f,'type',['single','ep','album','production']),credits:text(f,'credits'),lyrics:text(f,'lyrics',24000,false)||undefined,cover:image(val(f,'cover')),tracks,links,publishAt:date(val(f,'publishAt')),draft:false};
  }else if(kind==='artists'){
  const roles=text(f,'roles',500).split(',').map(v=>v.trim()).filter(Boolean);if(!roles.length)throw Error('Add a role');const instagram=text(f,'instagram',100,false);if(instagram&&!/^@?[a-zA-Z0-9_.]+$/.test(instagram))throw Error('Invalid Instagram handle');
  data={slug,name:text(f,'name',200),roles,category:choice(f,'category',['artist','producer','creative','engineer']),bio:text(f,'bio'),image:image(val(f,'image')),gallery:val(f,'gallery').split('\n').filter(Boolean).map(v=>image(v.trim())),social:instagram?{instagram}:undefined};

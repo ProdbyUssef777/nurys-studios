@@ -28,6 +28,8 @@ export interface Release {
   year: number;
   type: ReleaseType;
   credits: string;
+  // Optional approved lyrics; for EPs, include a heading for each track.
+  lyrics?: string;
   tracks?: { title: string; artists: string }[];
   cover: string;
   publishAt?: string;

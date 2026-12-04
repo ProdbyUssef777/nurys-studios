@@ -28,3 +28,6 @@ Next.js 16 (App Router) + React 19 + TypeScript + Tailwind. Fonts: Syne (display
 
 ## V3 phase 1
 Public typography: Unbounded (large headlines), Space Grotesk (body), IBM Plex Mono (system labels). Existing admin fonts remain. Public-only search, browser-local favorites, mobile dock, app manifest. No service worker, offline cache or push notifications. Generate icons with `node scripts/nurys-pwa-icons.cjs` after npm install. Keep upcoming project dates private until approved. Test 390px, login and public pages before any push.
+
+## V3 phase 2
+TV draws from published Visuals (video/film with HTTPS URL) and released music YouTube links. Only recognized YouTube IDs can embed; click-to-load, no autoplay. Mag is the editorial view of Journal. Vault is public-only behind-the-scenes Journal content, not a private members area. Lyrics are optional approved release text in the existing CMS JSON, with no schema migration; publish through Admin > Music & releases. Search indexes lyrics by title and artist, not the full text. No invented lyrics, no private drafts, no new database tables. Keep the original Journal and Visuals routes. Test mobile at 390px and login before pushing.
