@@ -9,6 +9,7 @@ import StreamingLinks from '@/components/StreamingLinks';
 import SpotifyPreview from '@/components/SpotifyPreview';
 import Reveal from '@/components/Reveal';
 import SharePage from '@/components/SharePage';
+import FavoriteButton from '@/components/FavoriteButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -117,6 +118,7 @@ export default async function ReleasePage(props: { params: Promise<{ slug: strin
                   <>
                     <StreamingLinks links={release.links} />
                     <SharePage />
+                    <FavoriteButton slug={release.slug} />
                     {release.slug === 'swag-up' && <Link href="/chaos" className="mt-4 inline-block text-xs tracking-wide2 underline">FILE / 001 ↗</Link>}
                     {release.links.spotify && (
                       <div className="mt-6">

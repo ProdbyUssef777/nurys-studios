@@ -3,6 +3,9 @@ import '@fontsource/syne/latin-500.css';
 import '@fontsource/syne/latin-600.css';
 import '@fontsource/syne/latin-700.css';
 import '@fontsource-variable/inter';
+import '@fontsource/unbounded/latin-700.css';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/ibm-plex-mono/latin-400.css';
 import type { Metadata } from 'next';
 import './globals.css';
 import Nav from '@/components/Nav';
@@ -15,6 +18,7 @@ import { site } from '@/data/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  appleWebApp: {capable: true, title: 'NURYS', statusBarStyle: 'black-translucent'},
   title: {
     default: site.seoTitle,
     template: `%s — ${site.shortName}`,

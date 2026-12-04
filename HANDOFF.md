@@ -25,3 +25,6 @@ Next.js 16 (App Router) + React 19 + TypeScript + Tailwind. Fonts: Syne (display
 1. Edit the data file and add images to `public/img/...`
 2. `npm run build`
 3. `git add . && git commit -m "message" && git push`
+
+## V3 phase 1
+Public typography: Unbounded (large headlines), Space Grotesk (body), IBM Plex Mono (system labels). Existing admin fonts remain. Public-only search, browser-local favorites, mobile dock, app manifest. No service worker, offline cache or push notifications. Generate icons with `node scripts/nurys-pwa-icons.cjs` after npm install. Keep upcoming project dates private until approved. Test 390px, login and public pages before any push.
