@@ -21,6 +21,7 @@ const config: Config = {
       },
       fontFamily: {
         display: [
+          'Syne',
           '"Helvetica Neue"',
           'Helvetica',
           'Arial',
@@ -28,6 +29,7 @@ const config: Config = {
           'sans-serif',
         ],
         body: [
+          '"Inter Variable"',
           '-apple-system',
           'system-ui',
           '"Segoe UI"',
@@ -37,9 +39,9 @@ const config: Config = {
         ],
       },
       fontSize: {
-        'display-xl': ['clamp(3.5rem, 9vw, 9rem)', { lineHeight: '0.92', letterSpacing: '-0.03em' }],
-        'display-lg': ['clamp(2.75rem, 6vw, 6rem)', { lineHeight: '0.95', letterSpacing: '-0.02em' }],
-        'display-md': ['clamp(2rem, 4vw, 3.5rem)', { lineHeight: '1', letterSpacing: '-0.01em' }],
+        'display-xl': ['clamp(2.6rem, 8.2vw, 8.5rem)', { lineHeight: '0.92', letterSpacing: '-0.03em' }],
+        'display-lg': ['clamp(2.25rem, 5.4vw, 5.5rem)', { lineHeight: '0.95', letterSpacing: '-0.02em' }],
+        'display-md': ['clamp(1.75rem, 3.6vw, 3.25rem)', { lineHeight: '1', letterSpacing: '-0.01em' }],
       },
       letterSpacing: {
         tightest: '-0.04em',

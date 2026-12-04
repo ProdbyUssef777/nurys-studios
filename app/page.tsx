@@ -220,6 +220,12 @@ export default function HomePage() {
               WORK WITH NURYS
             </Link>
             <Link
+              href="/join"
+              className="border border-bone px-6 py-3 text-xs tracking-wide2 transition-colors duration-300 ease-editorial hover:bg-bone hover:text-ink"
+            >
+              SEND A SIGNAL
+            </Link>
+            <Link
               href="/contact"
               className="border border-bone px-6 py-3 text-xs tracking-wide2 transition-colors duration-300 ease-editorial hover:bg-bone hover:text-ink"
             >

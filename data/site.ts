@@ -52,6 +52,7 @@ export const nav = [
   { label: 'Music', href: '/music' },
   { label: 'Visuals', href: '/visuals' },
   { label: 'About', href: '/about' },
+  { label: 'Join', href: '/join' },
   { label: 'Contact', href: '/contact' },
 ] as const;
 

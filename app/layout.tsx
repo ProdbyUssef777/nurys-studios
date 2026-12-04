@@ -1,3 +1,7 @@
+import '@fontsource/syne/latin-500.css';
+import '@fontsource/syne/latin-600.css';
+import '@fontsource/syne/latin-700.css';
+import '@fontsource-variable/inter';
 import type { Metadata } from 'next';
 import './globals.css';
 import Nav from '@/components/Nav';

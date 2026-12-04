@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/music',
     '/visuals',
     '/about',
+    '/join',
     '/contact',
     '/journal',
     '/press',
