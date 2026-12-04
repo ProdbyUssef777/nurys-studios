@@ -4,15 +4,16 @@ Site: https://nurys-studios.vercel.app/ — repo: github.com/ProdbyUssef777/nury
 Every push to `main` auto-deploys on Vercel (about 1 minute). Check the deployment is "Ready".
 
 ## Stack
-Next.js 14 (App Router) + TypeScript + Tailwind. Fonts: Syne (display), Inter (body), self-hosted via @fontsource.
+Next.js 16 (App Router) + React 19 + TypeScript + Tailwind. Fonts: Syne (display), Inter (body), self-hosted via @fontsource.
 
 ## Where things live
-- `data/releases.ts` — all releases. Add one object (newest first): slug, title, artist ("A ft. B"), year, type (single/ep/album/production), credits, optional `tracks`, cover (`/img/releases/<slug>.jpg`, square 1200px), `publishAt` (hidden until that date), `links.spotify`. `draft: true` hides it.
+- `/admin` — Supabase-backed CMS for public content, drafts and scheduling; the data files remain the baseline.
+- `data/releases.ts` — baseline releases. Add one object (newest first): slug, title, artist ("A ft. B"), year, type (single/ep/album/production), credits, optional `tracks`, cover (`/img/releases/<slug>.jpg`, square 1200px), `publishAt` (hidden until that date), `links.spotify`. `draft: true` hides it.
 - `data/artists.ts` — the collective (photos in `public/img/artists/`).
 - `data/visuals.ts`, `data/journal.ts`, `data/site.ts` (email, Instagram, nav).
 - `app/` — pages. `components/` — UI. Colors are CSS variables in `app/globals.css`; dark and light themes.
 - Home "latest drops" = the two newest visible releases.
-- Forms (`/contact`, `/join`, newsletter) open the visitor's email app (mailto) — there is no backend.
+- Contact and demo forms retain mailto fallback; newsletter can use a webhook. Public demo inbox remains disabled unless explicitly configured. CMS uses Supabase with admin authorization and public visibility policies.
 
 ## Rules the owner (Ussef777) cares about
 - Keep the dark, minimal identity. No grayscale filter on photos. Do not remove content.

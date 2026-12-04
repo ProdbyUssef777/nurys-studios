@@ -107,6 +107,8 @@ export default async function ArtistPage(props: { params: Promise<{ slug: string
                 </a>
               )}
 
+              <div className="mt-5"><Link href={`/id/${artist.slug}`} className="inline-block border border-line px-4 py-3 text-xs tracking-wide2 hover:border-bone">VIEW NURYS ID</Link></div>
+
               {artist.gallery && artist.gallery.length > 0 && (
                 <div className="mt-10 grid grid-cols-3 gap-2 max-w-md">
                   {artist.gallery.map((src) => (

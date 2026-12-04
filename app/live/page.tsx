@@ -1,0 +1,6 @@
+import Link from 'next/link';
+import {liveEvents} from '@/data/public-campaigns';
+export const dynamic='force-dynamic';
+export const metadata={title:'NURYS Live'};
+export default function Live(){const events=liveEvents.filter(e=>Number.isFinite(Date.parse(e.date))&&Date.parse(e.date)>=Date.now()).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));return <section className="mx-auto max-w-edge px-6 py-20 md:px-10 md:py-32"><p className="text-xs tracking-wide2 text-smoke">NURYS / ON STAGE</p><h1 className="mt-4 font-display text-display-lg font-bold">Live.</h1>{events.length===0?<p className="mt-8 border-y border-line py-8 text-sm text-smoke">No upcoming events have been announced.</p>:events.map(e=><article key={e.title+e.date} className="mt-6 border-b border-line pb-6"><p className="text-xs text-smoke">{new Date(e.date).toLocaleString('en-GB',{timeZone:'Africa/Casablanca'})} · Morocco time</p><h2 className="mt-2 font-display text-2xl font-bold">{e.title}</h2><p className="mt-2 text-sm">{e.venue} / {e.city}</p>{e.url&&<a href={e.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block underline">Event details ↗</a>}</article>)}<Link href="/contact" className="mt-8 inline-block border border-bone px-5 py-3 text-xs tracking-wide2">BOOKING / CONTACT</Link></section>}
+

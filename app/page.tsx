@@ -4,12 +4,12 @@ import Image from 'next/image';
 import { site } from '@/data/site';
 import { visibleReleases } from '@/data/releases';
 import Reveal from '@/components/Reveal';
-import KineticText from '@/components/KineticText';
-import Magnetic from '@/components/Magnetic';
 import CountUp from '@/components/CountUp';
 import RosterMarquee from '@/components/RosterMarquee';
 import ReleaseRow from '@/components/ReleaseRow';
 import VisualCard from '@/components/VisualCard';
+import Universe from '@/components/Universe';
+import SignalHero from '@/components/SignalHero';
 
 // Re-check every 5 minutes so a scheduled release (see `publishAt` in
 // data/releases.ts) appears here on its own, without a redeploy.
@@ -22,50 +22,7 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* ── HERO ─────────────────────────────────────────── */}
-      <section className="grain relative flex min-h-[92vh] flex-col justify-end overflow-hidden border-b border-line px-6 pb-14 pt-40 md:px-10 md:pb-20">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/img/hero-bg.svg"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
-        >
-          <source src="/video/hero-loop.mp4" type="video/mp4" />
-        </video>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/10" />
-
-        <div className="relative mx-auto w-full max-w-edge">
-          <p className="text-xs tracking-wide2 text-smoke">{site.legalLine}</p>
-
-          <h1 className="mt-6 font-display text-display-xl font-bold tracking-tightest">
-            {site.tagline.map((line, i) => (
-              <span key={line} className="block">
-                <KineticText text={line} baseDelay={i * 220} />
-              </span>
-            ))}
-          </h1>
-
-          <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <p className="text-sm text-bone/80 md:text-base">{site.direction}</p>
-            <div className="flex flex-wrap gap-4">
-              <Magnetic><Link
-                href="/about"
-                className="border border-bone px-6 py-3 text-xs tracking-wide2 transition-colors duration-300 ease-editorial hover:bg-bone hover:text-ink"
-              >
-                EXPLORE NURYS
-              </Link></Magnetic>
-              <Magnetic><Link
-                href="/music"
-                className="bg-bone px-6 py-3 text-xs tracking-wide2 text-ink transition-colors duration-300 ease-editorial hover:bg-transparent hover:text-bone hover:border hover:border-bone"
-              >
-                LISTEN NOW
-              </Link></Magnetic>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SignalHero single={visibleReleases(allReleases).find(r=>r.slug==='swag-up')} />
 
       {/* ── LATEST DROP ──────────────────────────────────── */}
       <section className="border-b border-line px-6 py-14 md:px-10 md:py-20">
@@ -194,6 +151,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <Universe />
 
       {/* ── STATEMENT ────────────────────────────────────── */}
       <section className="border-b border-line px-6 py-28 md:px-10 md:py-44">

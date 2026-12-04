@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { site } from '@/data/site';
 import NewsletterForm from './NewsletterForm';
+import MoroccoClock from './MoroccoClock';
 
 const socials = [
   { label: 'Instagram', href: site.instagram.url },
@@ -34,6 +35,7 @@ export default function Footer() {
               {site.tagline.join(' ')}
             </p>
             <p className="mt-6 text-sm text-bone/80">{site.direction}</p>
+            <p className="mt-3 text-xs tracking-wide2 text-smoke"><MoroccoClock /></p>
           </div>
 
           <div className="flex flex-col items-start gap-8 md:items-end">
@@ -63,6 +65,10 @@ export default function Footer() {
         <div className="mt-16 flex flex-col gap-4 border-t border-line pt-8 text-xs text-smoke md:flex-row md:items-center md:justify-between">
           <p>{site.copyright}</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/archive" className="transition-colors hover:text-bone">Archive</Link>
+            <Link href="/worldwide" className="transition-colors hover:text-bone">Worldwide</Link>
+            <Link href="/live" className="transition-colors hover:text-bone">Live</Link>
+            <Link href="/id" className="transition-colors hover:text-bone">Artist IDs</Link>
             <Link href="/store" className="transition-colors hover:text-bone">Store</Link>
             <Link href="/press" className="transition-colors hover:text-bone">
               Press

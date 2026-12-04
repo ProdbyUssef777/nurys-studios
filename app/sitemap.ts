@@ -17,6 +17,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/press',
     '/privacy',
     '/store',
+    '/archive',
+    '/worldwide',
+    '/live',
+    '/id',
   ];
 
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({
@@ -49,5 +53,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...artistEntries, ...releaseEntries, ...journalEntriesMap];
+  return [...staticEntries, ...artistEntries, ...artists.map(a=>({url:site.url+'/id/'+a.slug})), ...releaseEntries, ...journalEntriesMap];
 }

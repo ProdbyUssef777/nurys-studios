@@ -8,6 +8,9 @@ import './globals.css';
 import Nav from '@/components/Nav';
 import { Analytics } from '@vercel/analytics/react';
 import Footer from '@/components/Footer';
+import NurysRadio from '@/components/NurysRadio';
+import OrbitCursor from '@/components/OrbitCursor';
+import PublicShell from '@/components/PublicShell';
 import { site } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -57,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <Script
   id="nurys-theme-init"
-  strategy="beforeInteractive"
+  strategy="afterInteractive"
   dangerouslySetInnerHTML={{ __html: themeInitScript }}
 />
         <script
@@ -66,9 +69,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="flex min-h-screen flex-col font-body">
-        <Nav />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <PublicShell>
+          <Nav />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <NurysRadio />
+          <OrbitCursor />
+        </PublicShell>
         <Analytics />
       </body>
     </html>

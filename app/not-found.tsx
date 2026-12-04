@@ -7,10 +7,10 @@ export default function NotFound() {
         404
       </p>
       <h1 className="mt-4 font-display text-display-md font-bold tracking-tightest">
-        This page doesn&rsquo;t exist.
+        YOU ARE OUTSIDE THE SYSTEM.
       </h1>
       <p className="mt-4 max-w-md text-sm leading-relaxed text-bone/70">
-        The link might be broken, or the page has moved. Let&rsquo;s get you back to something
+        This page doesn&rsquo;t exist. The link might be broken, or the page has moved. Let&rsquo;s get you back to something
         real.
       </p>
       <div className="mt-10 flex flex-wrap justify-center gap-4">

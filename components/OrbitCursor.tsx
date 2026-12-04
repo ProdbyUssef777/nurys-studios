@@ -1,0 +1,5 @@
+'use client';
+import {useEffect,useRef} from 'react';
+import {usePathname} from 'next/navigation';
+export default function OrbitCursor(){const ref=useRef<HTMLDivElement>(null);const pathname=usePathname();useEffect(()=>{const m=window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');const el=ref.current;if(!el||!m.matches||pathname.startsWith('/admin'))return;function move(e:PointerEvent){if(e.pointerType!=='mouse')return;el!.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';el!.style.opacity='1';}function leave(){el!.style.opacity='0';}window.addEventListener('pointermove',move);document.documentElement.addEventListener('pointerleave',leave);window.addEventListener('blur',leave);return()=>{window.removeEventListener('pointermove',move);document.documentElement.removeEventListener('pointerleave',leave);window.removeEventListener('blur',leave);leave();};},[pathname]);return <div aria-hidden="true" ref={ref} className="pointer-events-none fixed left-0 top-0 z-[80] opacity-0 print:hidden"><div className="-ml-3 -mt-3 h-6 w-6 rounded-full border border-bone/40"/></div>}
+
