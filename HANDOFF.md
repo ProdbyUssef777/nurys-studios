@@ -25,3 +25,6 @@ Next.js 16 (App Router) + React 19 + TypeScript + Tailwind. Fonts: Syne (display
 1. Edit the data file and add images to `public/img/...`
 2. `npm run build`
 3. `git add . && git commit -m "message" && git push`
+
+## Media hotfix
+Direct browser-to-Supabase signed uploads, maximum 20 MiB per image (configure global Storage and nurys-media bucket limits accordingly). Existing public bucket and admin policies retained. Inline artist, cover, gallery, journal, visuals and merch uploaders populate URLs automatically. No service key or admin session exposed; signed URLs scoped to a random object. Public images are accessible before publishing content. Standard upload, not resumable; large files need stable connections. Test original-quality upload, draft save, 390px and unauthorized signing before deployment.
