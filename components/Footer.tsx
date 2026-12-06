@@ -75,6 +75,7 @@ export default function Footer() {
             <Link href="/mag" className="transition-colors hover:text-bone">Mag</Link>
             <Link href="/lyrics" className="transition-colors hover:text-bone">Lyrics</Link>
             <Link href="/favorites" className="transition-colors hover:text-bone">Favorites</Link>
+            <Link href="/fan-pass" className="transition-colors hover:text-bone">Fan Pass</Link>
             <Link href="/press" className="transition-colors hover:text-bone">
               Press
             </Link>

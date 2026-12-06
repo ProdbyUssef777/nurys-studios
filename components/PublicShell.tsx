@@ -4,7 +4,7 @@ import {useCallback,useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import MobileDock from './MobileDock';
 import type {SiteSettings} from '@/lib/site-settings';
-const destinations=[['Home','/'],['Music','/music'],['Artists','/artists'],['Visuals','/visuals'],['Archive','/archive'],['Worldwide','/worldwide'],['Live','/live'],['Store','/store'],['Artist IDs','/id'],['Journal','/journal'],['About','/about'],['Join','/join'],['Contact','/contact'],['Press','/press'],['Favorites','/favorites'],['NURYS TV','/tv'],['NURYS Vault','/vault'],['NURYS Mag','/mag'],['NURYS Lyrics','/lyrics'],['Χ Α Ο Σ — upcoming EP','/chaos']];
+const destinations=[['Home','/'],['Music','/music'],['Artists','/artists'],['Visuals','/visuals'],['Archive','/archive'],['Worldwide','/worldwide'],['Live','/live'],['Store','/store'],['Artist IDs','/id'],['Journal','/journal'],['About','/about'],['Join','/join'],['Contact','/contact'],['Press','/press'],['Favorites','/favorites'],['Fan Pass','/fan-pass'],['NURYS TV','/tv'],['NURYS Vault','/vault'],['NURYS Mag','/mag'],['NURYS Lyrics','/lyrics'],['Χ Α Ο Σ — upcoming EP','/chaos']];
 type Entry={type:string;title:string;detail:string;href:string};
 const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 export default function PublicShell({children,appearance}:{children:React.ReactNode;appearance:Pick<SiteSettings,'accent'|'font'|'radio'>}){
