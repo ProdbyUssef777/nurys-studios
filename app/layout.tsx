@@ -3,6 +3,9 @@ import '@fontsource/syne/latin-500.css';
 import '@fontsource/syne/latin-600.css';
 import '@fontsource/syne/latin-700.css';
 import '@fontsource-variable/inter';
+import '@fontsource/unbounded/latin-700.css';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/ibm-plex-mono/latin-400.css';
 import type { Metadata } from 'next';
 import './globals.css';
 import Nav from '@/components/Nav';
@@ -12,9 +15,11 @@ import NurysRadio from '@/components/NurysRadio';
 import OrbitCursor from '@/components/OrbitCursor';
 import PublicShell from '@/components/PublicShell';
 import { site } from '@/data/site';
+import {getSiteSettings} from '@/lib/nurys-settings';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  appleWebApp: {capable: true, title: 'NURYS', statusBarStyle: 'black-translucent'},
   title: {
     default: site.seoTitle,
     template: `%s — ${site.shortName}`,
@@ -54,7 +59,8 @@ const organizationJsonLd = {
   sameAs: [site.instagram.url],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const settings=await getSiteSettings();
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -69,12 +75,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="flex min-h-screen flex-col font-body">
-        <PublicShell>
+        <PublicShell appearance={{accent:settings.accent,font:settings.font,radio:settings.radio}}>
           <Nav />
           <main className="flex-1">{children}</main>
           <Footer />
-          <NurysRadio />
-          <OrbitCursor />
+          {settings.radio&&<NurysRadio />}
+          {settings.cursor&&<OrbitCursor />}
         </PublicShell>
         <Analytics />
       </body>

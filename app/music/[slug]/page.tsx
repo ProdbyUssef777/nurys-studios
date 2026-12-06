@@ -9,6 +9,7 @@ import StreamingLinks from '@/components/StreamingLinks';
 import SpotifyPreview from '@/components/SpotifyPreview';
 import Reveal from '@/components/Reveal';
 import SharePage from '@/components/SharePage';
+import FavoriteButton from '@/components/FavoriteButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -117,6 +118,7 @@ export default async function ReleasePage(props: { params: Promise<{ slug: strin
                   <>
                     <StreamingLinks links={release.links} />
                     <SharePage />
+                    <FavoriteButton slug={release.slug} />
                     {release.slug === 'swag-up' && <Link href="/chaos" className="mt-4 inline-block text-xs tracking-wide2 underline">FILE / 001 ↗</Link>}
                     {release.links.spotify && (
                       <div className="mt-6">
@@ -137,6 +139,8 @@ export default async function ReleasePage(props: { params: Promise<{ slug: strin
             </div>
           </Reveal>
         </div>
+
+        {live&&<section id="lyrics" className="mt-20 scroll-mt-24 border-t border-line pt-10"><p className="nurys-label text-smoke">NURYS / WORDS & CREDITS</p><h2 className="mt-4 font-display text-3xl font-bold">Lyrics & credits.</h2><div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"><div className="min-w-0">{release.lyrics?.trim()?<div dir="auto" className="whitespace-pre-wrap break-words text-base leading-relaxed">{release.lyrics}</div>:<p className="text-sm text-smoke">Lyrics have not been published for this release.</p>}</div><aside className="min-w-0 border border-line p-5"><p className="nurys-label text-smoke">RELEASE CREDITS</p><p className="mt-4 whitespace-pre-line break-words text-sm leading-relaxed">{release.credits}</p><Link href="/lyrics" className="mt-5 inline-block text-xs underline">Browse lyrics & credits ↗</Link></aside></div></section>}
 
         <nav
           aria-label="More releases"

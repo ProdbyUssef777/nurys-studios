@@ -10,19 +10,20 @@ import ReleaseRow from '@/components/ReleaseRow';
 import VisualCard from '@/components/VisualCard';
 import Universe from '@/components/Universe';
 import SignalHero from '@/components/SignalHero';
+import {getSiteSettings} from '@/lib/nurys-settings';
 
 // Re-check every 5 minutes so a scheduled release (see `publishAt` in
 // data/releases.ts) appears here on its own, without a redeploy.
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const [artists, allReleases, visuals] = await Promise.all([getContent('artists'),getContent('releases'),getContent('visuals')]);
+  const [artists, allReleases, visuals, settings] = await Promise.all([getContent('artists'),getContent('releases'),getContent('visuals'),getSiteSettings()]);
   const latestReleases = visibleReleases(allReleases).slice(0, 3);
   const featuredVisuals = visuals.slice(0, 4);
 
   return (
     <>
-      <SignalHero single={visibleReleases(allReleases).find(r=>r.slug==='swag-up')} />
+      <SignalHero settings={settings} single={visibleReleases(allReleases).find(r=>r.slug===settings.featuredSlug)} />
 
       {/* ── LATEST DROP ──────────────────────────────────── */}
       <section className="border-b border-line px-6 py-14 md:px-10 md:py-20">

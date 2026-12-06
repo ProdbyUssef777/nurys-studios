@@ -30,7 +30,7 @@ export default function PrivacyPage() {
             </div>
 
             <div>
-              <h2 className="text-xs tracking-wide2 text-smoke">Analytics</h2>
+              <h2 className="text-xs tracking-wide2 text-smoke">Fan Pass</h2><p className="mt-3">Invitation-only membership stores an alias, a hashed access code, member status, and optional in-app alert preferences in Supabase. A private session cookie is required for member access and lasts up to seven days. The code remains valid until revoked; do not share it. We do not send email or push alerts through Fan Pass. Contact NURYS to request access, revocation or deletion of membership data.</p></div><div><h2 className="text-xs tracking-wide2 text-smoke">Analytics</h2>
               <p className="mt-3">
                 This site uses Vercel Analytics to understand overall traffic — which pages get
                 visited, roughly where from, and on what kind of device. This is aggregated and

@@ -70,6 +70,12 @@ export default function Footer() {
             <Link href="/live" className="transition-colors hover:text-bone">Live</Link>
             <Link href="/id" className="transition-colors hover:text-bone">Artist IDs</Link>
             <Link href="/store" className="transition-colors hover:text-bone">Store</Link>
+            <Link href="/tv" className="transition-colors hover:text-bone">TV</Link>
+            <Link href="/vault" className="transition-colors hover:text-bone">Vault</Link>
+            <Link href="/mag" className="transition-colors hover:text-bone">Mag</Link>
+            <Link href="/lyrics" className="transition-colors hover:text-bone">Lyrics</Link>
+            <Link href="/favorites" className="transition-colors hover:text-bone">Favorites</Link>
+            <Link href="/fan-pass" className="transition-colors hover:text-bone">Fan Pass</Link>
             <Link href="/press" className="transition-colors hover:text-bone">
               Press
             </Link>
