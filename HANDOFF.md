@@ -34,3 +34,6 @@ TV draws from published Visuals (video/film with HTTPS URL) and released music Y
 
 ## V3 phase 3
 The /chaos microsite is a locally scoped dark project experience. It uses published release records and explicit releasedSlugs in data/chaos.ts. Only add confirmed public singles, announced date and pre-save URL; no fabricated release dates or tracklist. Video is click-to-load, only from the published SWAG UP YouTube link. Future transmissions placeholder reveals no count or titles. No new database tables or dependencies. Run production build and 390px tests before pushing.
+
+## Media hotfix
+Direct browser-to-Supabase signed uploads, maximum 20 MiB per image (configure global Storage and nurys-media bucket limits accordingly). Existing public bucket and admin policies retained. Inline artist, cover, gallery, journal, visuals and merch uploaders populate URLs automatically. No service key or admin session exposed; signed URLs scoped to a random object. Public images are accessible before publishing content. Standard upload, not resumable; large files need stable connections. Test original-quality upload, draft save, 390px and unauthorized signing before deployment.
