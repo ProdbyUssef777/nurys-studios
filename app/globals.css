@@ -308,3 +308,15 @@ body {
 .chaos-video {max-width:860px;}
 @media(max-width:767px){.chaos-info,.chaos-release{grid-template-columns:minmax(0,1fr)}.chaos-wordmark{font-size:clamp(44px,15vw,110px);letter-spacing:-.08em;}.chaos-masthead .chaos-meta{font-size:9px;gap:9px;}.chaos-hero-content{padding:54px 0;}.chaos-locked{gap:12px;padding:15px;}}
 @media(forced-colors:active){.chaos-wordmark{background:none;-webkit-text-fill-color:currentColor;color:CanvasText;}}
+/* V3 / OWNER SETTINGS — finite presets, public scope only. */
+.nurys-v3.nurys-accent-silver{--signal:#e0e0df;--signal-ink:#111;}
+.nurys-v3.nurys-accent-amber{--signal:#ffbe63;--signal-ink:#18110b;}
+[data-theme='light'] .nurys-v3.nurys-accent-silver{--signal:#393939;--signal-ink:#fff;}
+[data-theme='light'] .nurys-v3.nurys-accent-amber{--signal:#8c4900;--signal-ink:#fff;}
+.nurys-v3.nurys-font-grotesk .nurys-hero-title,.nurys-v3.nurys-font-grotesk main :is(h1,h2):is(.text-display-lg,.text-display-xl){font-family:'Space Grotesk Variable',Arial,sans-serif;}
+.nurys-v3.nurys-font-classic{font-family:'Inter Variable',system-ui,sans-serif;}
+.nurys-v3.nurys-font-classic .font-display,.nurys-v3.nurys-font-classic .nurys-hero-title,.nurys-v3.nurys-font-classic main :is(h1,h2):is(.text-display-lg,.text-display-xl){font-family:Syne,Arial,sans-serif;}
+.nurys-v3 .nurys-hero-title span{overflow-wrap:anywhere;}
+.nurys-site-announcement{max-width:1500px;margin:0 auto;padding:12px 0;border-bottom:1px solid rgb(var(--color-bone)/.16);color:var(--signal);font-size:12px;overflow-wrap:anywhere;}
+.nurys-site-announcement a{text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:767px){.nurys-mobile-dock.nurys-mobile-dock-four{grid-template-columns:repeat(4,minmax(0,1fr));}}

@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {getContent} from '@/lib/nurys-cms';
 import {visibleReleases} from '@/data/releases';
-import {chaos} from '@/data/chaos';
+import {getSiteSettings} from '@/lib/nurys-settings';
 import SharePage from '@/components/SharePage';
 import FavoriteButton from '@/components/FavoriteButton';
 import StreamingLinks from '@/components/StreamingLinks';
@@ -13,11 +13,12 @@ export const dynamic='force-dynamic';
 export const metadata={title:'Χ Α Ο Σ — Project 001',description:'The upcoming Χ Α Ο Σ EP. SWAG UP, the first single, is out now.',robots:{index:false,follow:false}};
 function secureUrl(value?:string){try{const u=new URL(value??'');return u.protocol==='https:'&&!u.username&&!u.password?u.href:undefined;}catch{return undefined;}}
 export default async function Chaos(){
- const catalogue=visibleReleases(await getContent('releases'));
- const singles=chaos.releasedSlugs.flatMap(slug=>catalogue.filter(r=>r.slug===slug));
+ const [music,settings]=await Promise.all([getContent('releases'),getSiteSettings()]);
+ const catalogue=visibleReleases(music);
+ const singles=settings.chaosSlugs.flatMap(slug=>catalogue.filter(r=>r.slug===slug&&r.type==='single'));
  const single=singles.find(r=>r.slug==='swag-up');
- const date=chaos.announcedDate&&Number.isFinite(Date.parse(chaos.announcedDate))?chaos.announcedDate:undefined;
- const presave=secureUrl(chaos.presave);
+ const date=settings.chaosDate||undefined;
+ const presave=secureUrl(settings.chaosPresave);
  const video=secureUrl(single?.links.youtube);
  return <div className="chaos-world"><section className="chaos-masthead"><div className="chaos-meta"><Link href="/" className="underline underline-offset-4">← NURYS / HOME</Link><span>PROJECT FILE / 001</span><span className="chaos-lime">● UPCOMING EP</span></div><div className="chaos-hero-content"><p className="nurys-label">NURYS STUDIOS / TRANSMISSION INCOMING</p><h1 className="chaos-wordmark" aria-label="Chaos">Χ Α Ο Σ</h1><p className="chaos-statement">NO ORDER. NO RULES.</p><p className="mt-5 max-w-lg text-sm leading-relaxed text-bone/70">The full project has not been released yet. Explore the first single and follow the next transmission.</p><div className="mt-7 flex flex-wrap gap-3"><a href="#transmissions" className="nurys-action nurys-primary">EXPLORE RELEASES ↓</a>{presave&&<a href={presave} target="_blank" rel="noopener noreferrer" className="nurys-action">PRE-SAVE ↗</a>}</div></div><div className="chaos-meta chaos-meta-bottom"><span>INDEPENDENT CREATIVE SYSTEM</span><span>{date?'ANNOUNCED RELEASE DATE':'RELEASE DATE / TBA'}</span></div></section>
  <div className="chaos-inner"><section className="chaos-info"><div><p className="nurys-label chaos-lime">PROJECT STATUS</p><h2 className="mt-3 font-display text-display-md font-bold">The next transmission.</h2><p className="mt-4 text-sm leading-relaxed text-smoke">{date?new Date(date).toLocaleString('en-GB',{dateStyle:'long',timeStyle:'short',timeZone:'Africa/Casablanca'})+' · Morocco time':'The EP release date is to be announced.'}</p></div>{date&&Date.parse(date)>Date.now()?<PublicCountdown date={date}/>:<div className="chaos-status"><span className="nurys-label">FULL PROJECT</span><strong className="chaos-lime">UPCOMING</strong><span className="text-xs text-smoke">Official updates will appear here.</span></div>}</section>
