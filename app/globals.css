@@ -288,3 +288,23 @@ body {
 /* V3 content universe: small, click-to-load controls; no animation loops. */
 .nurys-tv-play{display:grid;place-items:center;width:56px;height:56px;border:1px solid #ffffffaa;background:#090909d9;color:#fff;font-size:21px;border-radius:50%;}
 .nurys-public button:hover .nurys-tv-play,.nurys-public a:hover .nurys-tv-play{background:var(--signal);color:var(--signal-ink);border-color:var(--signal);}
+
+/* V3 / CHAOS — local cinematic palette; no extra assets or animation libraries. */
+.chaos-world { --color-ink:10 10 10; --color-void:5 5 5; --color-bone:242 241 236; --color-smoke:171 170 164; --color-line:48 48 46; --signal:#d8ff42; --signal-ink:#11140a; color:#f2f1ec;background:#0a0a0a;min-width:0; }
+.chaos-world .chaos-lime {color:#d8ff42;}
+.chaos-masthead {padding:22px clamp(18px,5vw,80px) 0;border-bottom:1px solid #30302e;background:radial-gradient(ellipse at 50% 48%,#333331 0,transparent 58%),repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 12.5%);}
+.chaos-meta {max-width:1440px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:15px 0;border-bottom:1px solid #30302e;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;color:#abaaa4;}
+.chaos-meta-bottom {border-bottom:0;border-top:1px solid #30302e;}
+.chaos-hero-content {max-width:1440px;margin:auto;padding:clamp(50px,10vw,140px) 0;}
+.chaos-wordmark {font-family:Arial,Helvetica,sans-serif;font-size:clamp(52px,17vw,220px);font-weight:900;line-height:1.03;letter-spacing:-.09em;margin:22px 0;white-space:nowrap;color:#e5e5df;background:linear-gradient(180deg,#fafafa 8%,#9c9c9a 40%,#f5f5f2 50%,#727271 78%,#e0e0dc 94%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.chaos-statement {font-weight:700;font-size:clamp(20px,4vw,46px);letter-spacing:-.04em;}
+.chaos-inner {max-width:1440px;margin:auto;padding:0 clamp(18px,5vw,80px) 52px;}
+.chaos-info {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:24px;padding:40px 0;border-bottom:1px solid #30302e;}
+.chaos-status {display:grid;gap:10px;border:1px solid #30302e;padding:20px;}.chaos-status strong {font-size:clamp(22px,4vw,36px);}
+.chaos-section-heading {display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:24px;}
+.chaos-release {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid #30302e;align-items:center;margin:18px 0;}
+.chaos-locked {display:flex;align-items:center;gap:20px;border:1px dashed #41413e;padding:20px;margin-top:22px;}.chaos-locked>span {font-family:monospace;color:#abaaa4;white-space:nowrap;}
+.chaos-screen-section,.chaos-end {border-top:1px solid #30302e;padding:36px 0;}
+.chaos-video {max-width:860px;}
+@media(max-width:767px){.chaos-info,.chaos-release{grid-template-columns:minmax(0,1fr)}.chaos-wordmark{font-size:clamp(44px,15vw,110px);letter-spacing:-.08em;}.chaos-masthead .chaos-meta{font-size:9px;gap:9px;}.chaos-hero-content{padding:54px 0;}.chaos-locked{gap:12px;padding:15px;}}
+@media(forced-colors:active){.chaos-wordmark{background:none;-webkit-text-fill-color:currentColor;color:CanvasText;}}

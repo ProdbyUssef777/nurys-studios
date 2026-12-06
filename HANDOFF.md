@@ -31,3 +31,6 @@ Public typography: Unbounded (large headlines), Space Grotesk (body), IBM Plex M
 
 ## V3 phase 2
 TV draws from published Visuals (video/film with HTTPS URL) and released music YouTube links. Only recognized YouTube IDs can embed; click-to-load, no autoplay. Mag is the editorial view of Journal. Vault is public-only behind-the-scenes Journal content, not a private members area. Lyrics are optional approved release text in the existing CMS JSON, with no schema migration; publish through Admin > Music & releases. Search indexes lyrics by title and artist, not the full text. No invented lyrics, no private drafts, no new database tables. Keep the original Journal and Visuals routes. Test mobile at 390px and login before pushing.
+
+## V3 phase 3
+The /chaos microsite is a locally scoped dark project experience. It uses published release records and explicit releasedSlugs in data/chaos.ts. Only add confirmed public singles, announced date and pre-save URL; no fabricated release dates or tracklist. Video is click-to-load, only from the published SWAG UP YouTube link. Future transmissions placeholder reveals no count or titles. No new database tables or dependencies. Run production build and 390px tests before pushing.
